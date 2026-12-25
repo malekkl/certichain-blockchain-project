@@ -1,13 +1,27 @@
 # Security Improvements
 
-## Member C remediation status
+## Remediation status
 
-Remediation is partial. The fixes below are implemented in `contracts/CertiChain_Securise.sol` and covered by `test/Revocation.t.sol`. Findings F1, F2, F3, F6, F7, and F8 are not fixed or covered by the current test suite.
+Findings F1 to F9 are fixed in `contracts/CertiChain_Securise.sol` and covered by the tests in `test/`.
+
+## Member B: issuance and integrity
+
+| ID | Category | Problem | Correction | Why it removes the fault |
+|---|---|---|---|---|
+| F2 | Broken access control | Anyone can issue a certificate | Add the `onlyAccredite` modifier to `emettreCertificat` | Calls from accounts that are not accredited are reverted |
+| F3 | Data integrity | Anyone can change a certificate title | `modifierCertificat` always reverts with `ModificationInterdite` | No function can change a title after issuance |
+| F6 | Data integrity | A duplicate ID overwrites a certificate | Reject an ID that already exists with `CertificatDejaExistant` | An existing certificate can no longer be overwritten |
+
+Tests: `test/Issuance.t.sol`.
+
+## Member C: revocation and verification
 
 | ID | Category | Problem | Correction | Why it removes the fault |
 |---|---|---|---|---|
 | F4 | Broken access control | Anyone can delete a certificate | `supprimerCertificat` always reverts with a dedicated error | Certificate records cannot be deleted through the public API |
 | F5 | Broken access control | Anyone can revoke a certificate | Require the certificate to exist and `msg.sender` to equal its issuing institution | Only the recorded issuer can change the revocation state |
-| F9 | Improper state validation | Unknown IDs look valid | Track certificate existence separately and include it in the validity result | Unknown and deleted IDs return `estValide == false` |
+| F9 | Improper state validation | Unknown IDs look valid | Track certificate existence separately and include it in the validity result | Unknown IDs return `estValide == false` |
 
-The current full suite contains 11 tests and covers F4, F5, and F9 only. Run it from the project root with `forge test -vv`; passing these tests is not evidence that the remaining findings are resolved.
+Tests: `test/Revocation.t.sol`.
+
+The full suite contains 25 tests. Run it from the project root with `forge test -vv`.
