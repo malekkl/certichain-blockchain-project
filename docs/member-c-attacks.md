@@ -25,6 +25,7 @@
 - State after: `estRevoque` is `true` and the false reason is stored.
 - Event: `CertificatRevoque("CERT-C4", "Fictional attack")`.
 - Secured result: `NonEmetteur(attacker, issuer)` reverts. The issuing institution can revoke normally.
+- An unknown certificate ID is rejected with `CertificatInconnu`.
 
 ## F9: Unknown-certificate verification
 
@@ -34,11 +35,12 @@
   1. Call `verifierCertificat("UNKNOWN-CERT")`.
 - Vulnerable result: The function returns default fields and `estValide == true`, because the missing `estRevoque` value defaults to `false`.
 - Secured result: `certificatExiste["UNKNOWN-CERT"]` is `false`, so `estValide == false`.
+- A revoked existing certificate remains invalid while its certificate details remain available.
 - Event: No event.
 
 ## Evidence
 
-Automated evidence: `test/Revocation.t.sol` contains nine tests: eight Member C behavior tests plus the `AttaqueRevocation` demonstration. Run:
+Automated evidence: `test/Revocation.t.sol` contains eleven tests: nine F4/F5/F9 behavior tests, one `AttaqueRevocation` demonstration, and one normal-use regression test. The tests cover F4, F5, and F9 only; they do not verify fixes for F1, F2, F3, F6, F7, or F8. Run:
 
 ```bash
 forge test --match-path test/Revocation.t.sol -vv

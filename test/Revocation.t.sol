@@ -118,4 +118,24 @@ contract RevocationTest is Test {
         (string memory title,,,,) = vulnerable.verifierCertificat("CERT-C4");
         assertEq(title, "");
     }
+    
+        function test_F5_revokeUnknownCertificateReverts() public {
+        vm.expectRevert(
+            abi.encodeWithSelector(CertiChainSecurise.CertificatInconnu.selector, "NOPE")
+        );
+        vm.prank(issuer);
+        secured.revoquerCertificat("NOPE", "reason");
+    }
+
+    function test_F9_revokedCertificateKeepsDataButIsInvalid() public {
+        vm.prank(issuer);
+        secured.revoquerCertificat("CERT-C4", "Issued in error");
+
+        (string memory title, string memory learner,,, bool valid) =
+            secured.verifierCertificat("CERT-C4");
+
+        assertEq(title, "Blockchain Basics");
+        assertEq(learner, "Alex Example");
+        assertFalse(valid);
+    }
 }
