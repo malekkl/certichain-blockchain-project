@@ -5,6 +5,8 @@
 This document records findings in `contracts/CertiChain_vulnerable.sol`.
 Line references refer to that vulnerable source file.
 
+These findings describe the vulnerable baseline; they do not mean every item has been fixed in `contracts/CertiChain_Securise.sol`. Current remediation and test coverage are tracked in [security-improvements.md](security-improvements.md): F4, F5, and F9 are addressed, while F1, F2, F3, F6, F7, and F8 remain open.
+
 ## Finding summary
 
 | ID | Finding | Function | Severity |
