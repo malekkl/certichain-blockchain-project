@@ -1,0 +1,23 @@
+- run only my tests:
+
+forge test --match-contract AdminTest -vv
+
+
+-------------------------------------------------------------
+[⠒] Compiling...
+[⠊] Compiling 1 files with Solc 0.8.20
+[⠒] Solc 0.8.20 finished in 847.33ms
+Compiler run successful!
+
+Ran 8 tests for test/Admin.t.sol:AdminTest
+[PASS] test_F1_attackBlockedAfterFix() (gas: 39206)
+[PASS] test_F1_attackWorksBeforeFix() (gas: 117771)
+[PASS] test_F7_attackBlockedAfterFix() (gas: 38802)
+[PASS] test_F7_attackWorksBeforeFix() (gas: 47390)
+[PASS] test_F8_attackBlockedAfterFix() (gas: 36418)
+[PASS] test_F8_attackWorksBeforeFix() (gas: 43306)
+[PASS] test_F8_zeroAddressRejected() (gas: 32291)
+[PASS] test_adminCanStillManage() (gas: 87737)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 26.00ms (26.55ms CPU time)
+
+Ran 1 test suite in 45.09ms (26.00ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)
