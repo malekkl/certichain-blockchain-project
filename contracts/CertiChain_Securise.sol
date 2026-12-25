@@ -33,15 +33,41 @@ contract CertiChain {
     error CertificatInconnu(string idCertificat);
     error NonEmetteur(address appelant, address emetteur);
 
+
+
+        // Member A: errors, events and modifiers
+    error NonAdministrateur(address appelant);
+    error EtablissementNonAccredite(address appelant);
+    error AdresseNulle();
+
+    event AccreditationModifiee(address compte, bool statut);
+    event AdministrationTransferee(address ancienAdmin, address nouveauAdmin);
+
+    modifier onlyAdmin() {
+        if (msg.sender != administrateur) {
+            revert NonAdministrateur(msg.sender);
+        }
+        _;
+    }
+
+    modifier onlyAccredite() {
+        if (!etablissements[msg.sender].estAccredite) {
+            revert EtablissementNonAccredite(msg.sender);
+        }
+        _;
+    }
+    /////
+
+
     constructor() {
         administrateur = msg.sender;
     }
 
-    function enregistrerEtablissement(
+    function  enregistrerEtablissement(
         address compte,
         string memory nom,
         string memory adresse
-    ) public {
+    ) public onlyAdmin {// FIX F1: admin only
         etablissements[compte] = Etablissement({
             nom: nom,
             adresse: adresse,
@@ -50,8 +76,10 @@ contract CertiChain {
         emit EtablissementEnregistre(compte, nom);
     }
 
-    function modifierAccreditation(address compte, bool statut) public {
+    // FIX F7: admin only, and the change is logged
+    function modifierAccreditation(address compte, bool statut) public onlyAdmin {
         etablissements[compte].estAccredite = statut;
+        emit AccreditationModifiee(compte, statut);
     }
 
     function emettreCertificat(
@@ -148,7 +176,12 @@ contract CertiChain {
         return resultat;
     }
 
-    function transfererAdministration(address nouveauAdmin) public {
+        // FIX F8: admin only, no zero address, and the change is logged
+    function transfererAdministration(address nouveauAdmin) public onlyAdmin {
+        if (nouveauAdmin == address(0)) {
+            revert AdresseNulle();
+        }
+        emit AdministrationTransferee(administrateur, nouveauAdmin);
         administrateur = nouveauAdmin;
     }
 }
