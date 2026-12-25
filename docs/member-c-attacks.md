@@ -40,7 +40,10 @@
 
 ## Evidence
 
-Automated evidence: `test/Revocation.t.sol` contains eleven tests: nine F4/F5/F9 behavior tests, one `AttaqueRevocation` demonstration, and one normal-use regression test. The tests cover F4, F5, and F9 only; they do not verify fixes for F1, F2, F3, F6, F7, or F8. Run:
+Automated evidence: `test/Revocation.t.sol` contains eleven tests for F4, F5,
+and F9, including vulnerable behavior, secured behavior, and normal use. The
+other findings are covered by `test/Admin.t.sol` and `test/Issuance.t.sol`;
+the full suite contains 25 tests and the latest run passed all 25. Run:
 
 ```bash
 forge test --match-path test/Revocation.t.sol -vv

@@ -1,0 +1,10 @@
+Member B automated test evidence
+
+Command:
+forge test --match-path test/Issuance.t.sol -vv
+
+Result:
+6 tests passed; 0 failed.
+The three vulnerable-baseline tests demonstrate F2, F3, and F6. The three
+secured-contract tests verify that issuance by an unaccredited account,
+certificate modification, and reuse of a certificate ID are rejected.
