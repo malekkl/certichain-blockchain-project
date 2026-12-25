@@ -30,6 +30,8 @@ contract CertiChain {
     event CertificatRevoque(string idCertificat, string motif);
 
     error SuppressionInterdite();
+    error ModificationInterdite();
+    error CertificatDejaExistant(string idCertificat);
     error CertificatInconnu(string idCertificat);
     error NonEmetteur(address appelant, address emetteur);
 
@@ -81,13 +83,17 @@ contract CertiChain {
         etablissements[compte].estAccredite = statut;
         emit AccreditationModifiee(compte, statut);
     }
-
+    // FIX F2: only an accredited institution can issue
     function emettreCertificat(
         string memory idCertificat,
         string memory intitule,
         string memory nomApprenant,
         address adresseApprenant
-    ) public {
+    ) public onlyAccredite {
+        // FIX F6: reject an existing ID
+        if (certificatExiste[idCertificat]) {
+            revert CertificatDejaExistant(idCertificat);
+        }
         certificats[idCertificat] = Certificat({
             intitule: intitule,
             nomApprenant: nomApprenant,
@@ -103,13 +109,10 @@ contract CertiChain {
         emit CertificatEmis(idCertificat, intitule, adresseApprenant);
     }
 
-    function modifierCertificat(
-        string memory idCertificat,
-        string memory nouveauIntitule
-    ) public {
-        certificats[idCertificat].intitule = nouveauIntitule;
+    // FIX F3: certificates cannot be modified after issuance
+    function modifierCertificat(string memory, string memory) public pure {
+        revert ModificationInterdite();
     }
-
     // FIX F5: only the institution stored as the issuer may revoke.
     function revoquerCertificat(string memory idCertificat, string memory motif) public {
         if (!certificatExiste[idCertificat]) {

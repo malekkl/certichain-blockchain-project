@@ -4,6 +4,7 @@ pragma solidity 0.8.20;
 import {Test} from "forge-std/Test.sol";
 import {CertiChain} from "../contracts/CertiChain_vulnerable.sol";
 import {AttaqueEmission} from "../contracts/CertiChain_Attaquant.sol";
+import {CertiChain as CertiChainSecurise} from "../contracts/CertiChain_Securise.sol";
 
 contract IssuanceTest is Test {
     CertiChain certi;
@@ -43,5 +44,38 @@ contract IssuanceTest is Test {
         assertEq(title, "Fake diploma");
         assertTrue(valid);
         assertEq(certi.obtenirCertificatsApprenant(student).length, 2);
+    }
+}
+
+contract IssuanceFixedTest is Test {
+    CertiChainSecurise certi;
+    AttaqueEmission attaque;
+    address school = makeAddr("school");
+    address student = makeAddr("student");
+
+    function setUp() public {
+        certi = new CertiChainSecurise();
+        attaque = new AttaqueEmission(address(certi));
+        certi.enregistrerEtablissement(school, "Test University", "Tunis");
+        vm.prank(school);
+        certi.emettreCertificat("DIP1", "Engineer", "Test Student", student);
+    }
+
+    function test_F2_fakeSchoolCannotIssue() public {
+        vm.expectRevert();
+        attaque.attaqueF2("FAKE1", student);
+    }
+
+    function test_F3_titleCannotChange() public {
+        vm.expectRevert();
+        attaque.attaqueF3("DIP1");
+        (string memory title,,,,) = certi.verifierCertificat("DIP1");
+        assertEq(title, "Engineer");
+    }
+
+    function test_F6_idMustBeUnique() public {
+        vm.expectRevert();
+        vm.prank(school);
+        certi.emettreCertificat("DIP1", "Other", "Someone Else", student);
     }
 }
