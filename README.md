@@ -32,4 +32,18 @@ Three students working together on the project.
 
 ## Status
 
-Preparation phase.
+Partial implementation and testing:
+
+- F4, F5, and F9 have fixes in `contracts/CertiChain_Securise.sol`.
+- F1, F2, F3, F6, F7, and F8 remain unaddressed in the secured contract.
+- The Foundry suite currently covers F4, F5, and F9; it does not verify the remaining findings.
+
+See [the manual audit](docs/manual-audit.md) for all findings and [security improvements](docs/security-improvements.md) for remediation status.
+
+Run the full test suite from the project root with:
+
+```powershell
+forge test -vv
+```
+
+If PowerShell cannot find `forge`, add Foundry's `bin` directory to `PATH` or invoke `forge.exe` by its full path.

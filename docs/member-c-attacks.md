@@ -38,7 +38,7 @@
 
 ## Evidence
 
-Automated evidence: `test/Revocation.t.sol` contains nine tests: eight Member C behavior tests plus the `AttaqueRevocation` demonstration. Run:
+Automated evidence: `test/Revocation.t.sol` contains nine tests: eight Member C behavior tests plus the `AttaqueRevocation` demonstration. These tests cover F4, F5, and F9 only; they do not verify fixes for F1, F2, F3, F6, F7, or F8. Run:
 
 ```bash
 forge test --match-path test/Revocation.t.sol -vv
